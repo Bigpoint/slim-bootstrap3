@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.0.3
+- JWT authentication now verifies the token signature and algorithm. Before this, tokens signed with any key were accepted. HMAC secrets shorter than the minimum length of Lcobucci\JWT are still accepted.
+
 ## 2.0.3
 - added missing jwt token time validations. This is only an issue since version `2.0.2` as the usage of Lcobucci\JWT was changed there.
 
