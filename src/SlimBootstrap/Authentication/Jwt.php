@@ -66,7 +66,7 @@ class Jwt implements SlimBootstrap\AuthenticationInterface
     {
         $jwtConfig = Lcobucci\JWT\Configuration::forAsymmetricSigner(
             $this->determineSigner($this->encryption),
-            Lcobucci\JWT\Signer\Key\InMemory::plainText(''), // setting signKey empty, as we only verify tokens here
+            Lcobucci\JWT\Signer\Key\InMemory::plainText($this->getPublicKey()), // only used to verify tokens here; newer Lcobucci\JWT versions reject an empty key
             Lcobucci\JWT\Signer\Key\InMemory::plainText($this->getPublicKey())
         );
         $jwtConfig->setValidationConstraints(...$this->evaluateJwtContstrains());
@@ -148,6 +148,7 @@ class Jwt implements SlimBootstrap\AuthenticationInterface
     private function evaluateJwtContstrains(): array
     {
         $constrains = [
+            new Jwt\SignedWith($this->determineSigner($this->encryption), $this->getPublicKey()),
             new Lcobucci\JWT\Validation\Constraint\ValidAt(Lcobucci\Clock\SystemClock::fromUTC()),
         ];
 

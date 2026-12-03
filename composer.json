@@ -24,7 +24,7 @@
   },
   "suggest": {
     "ext-gmp": "needed for JWT support",
-    "lcobucci/jwt": "needed for JWT support (^3.4.0)",
+    "lcobucci/jwt": "needed for JWT support (^3.4.0 || ^4.0)",
     "mdanter/ecc": "needed for JWT support (0.3.*)"
   },
   "require-dev": {
