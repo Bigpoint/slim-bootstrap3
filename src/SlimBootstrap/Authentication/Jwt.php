@@ -148,6 +148,7 @@ class Jwt implements SlimBootstrap\AuthenticationInterface
     private function evaluateJwtContstrains(): array
     {
         $constrains = [
+            new Jwt\SignedWith($this->determineSigner($this->encryption), $this->getPublicKey()),
             new Lcobucci\JWT\Validation\Constraint\LooseValidAt(Lcobucci\Clock\SystemClock::fromUTC()),
         ];
 
